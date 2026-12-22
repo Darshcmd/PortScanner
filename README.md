@@ -24,6 +24,10 @@ This tool helps you detect open ports on a given IP — ideal for learning basic
 - **Timeout Handling** — Efficient scanning using short delays  
 - **Network Security Basics** — Understand open ports on systems  
 
+![Four cases for one port. If a program is listening, connect_ex gives 0 and the script prints that the port is open. If the port is closed, connect_ex gives an error code. If nothing comes back, it gives an error code at 0.5 seconds. If the address or port number is bad, it raises an error. In the last three cases the script prints nothing, and if no port answers the last line reads No open ports found.](docs/images/open-or-not-listed.png)
+
+*What one check can find. Only a result of `0` counts as open; closed, silent and failed checks all look the same, so a mistyped address also ends in "No open ports found."*
+
 ---
 
 ## 📦 Requirements
@@ -100,6 +104,10 @@ Port 80 is open
 
 Scan finished. Open ports: [22, 80]
 ```
+
+![Harbour chart with ports 20 to 80 as 61 berths along a quay. A dashed track visits them one at a time in order. Ports 22 and 80 are marked open and the rest are not listed. Numbers along the track give the longest possible waiting time so far, from 2.5 seconds after port 24 to 30.5 seconds after port 80.](docs/images/scan-order-and-time.png)
+
+*The example run above, drawn as a harbour chart. There is no threading: each port gets up to 0.5 seconds before the next one starts. The times are upper limits worked out from the code, not measurements.*
 
 ---
 
